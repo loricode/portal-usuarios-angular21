@@ -1,0 +1,43 @@
+<div class="flex flex-col min-h-screen">
+
+  <app-navbar />
+
+  <div class="flex items-center justify-center">
+  <div class="container px-4">
+
+    <div class="flex items-center justify-center flex-col">
+
+      <p class="text-2xl py-2 font-semibold">Cursos</p>
+
+      <input id="search" type="text" (input)="searchTerm.set($any($event.target).value)" placeholder="Buscar..."
+        class="border p-2 rounded w-full md:w-6/12 xl:w-4/5" />
+    </div>
+  </div>
+</div>
+
+  <div class="flex-1 flex items-center flex-col mt-4 lg:px-4 mb-3">
+
+    <div class="grid gap-6 w-full lg:px-0 px-4 max-w-5xl grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+
+      @for (item of courses(); track $index) {
+      <div class="bg-white  backdrop-blur-sm rounded-2xl text-center 
+             border border-neutral-300/30
+             shadow-[0_8px_10px_rgba(0,0,0,0.15)]
+             hover:shadow-[0_12px_10px_rgba(0,0,0,0.25)]
+             transition duration-300 hover:-translate-y-1
+             hover:cursor-pointer
+
+             "(click)="goVideos(item.id)">
+
+        <img [src]="item.imgUrl" class="object-contain rounded-t-lg rounded-tr-lg"  [alt]="item.title">
+
+        <div class="p-4">
+          <p class="text-xl font-semibold">{{item.title}}</p>
+          <p class="text-md font-semibold overflow-hidden [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical]">{{item.description}}</p>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,23 @@
+@if (isOpen) {
+  <div class="fixed inset-0 flex items-center justify-center z-50">
+
+    <div class="relative bg-white rounded-2xl shadow-lg pt-6 pl-6 pr-6 w-full mx-3 max-w-xl z-10 animate-fade-in">
+      
+            <button  (click)="closeModal()" class="absolute top-2 right-5 w-8 h-8 flex justify-center items-center rounded-full
+                        bg-neutral-200/50
+                        shadow-[inset_4px_4px_8px_rgba(0,0,0,0.25)]
+                        text-neutral-600 text-2xl
+                        transition
+                        hover:shadow-[4px_4px_15px_rgba(0,0,0,0.3)]
+                        hover:bg-neutral-200/70
+                 ">
+                    <i class="text-sm fas fa-close text-gray-700"></i>
+                </button>
+
+                <div class="py-2 mt4">
+                    <ng-content></ng-content>
+                </div>
+
+    </div>
+  </div>
+}

@@ -1,0 +1,63 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 ">
+
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="md:bg-white p-6 md:rounded-xl md:shadow-md  w-full 
+         sm:w-96 
+         md:w-md 
+         lg:w-lg
+         xl:w-80">
+
+            <div class="flex items-center justify-center">
+                <p class="text-2xl mb-3">
+                    Academia FASI
+                </p>
+            
+            </div>
+
+            <div class="flex gap-3 flex-col mb-3">
+
+                <div>
+                    <input type="email" formControlName="email" placeholder="Correo electrónico"
+                        class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+                    @if(loginForm.get('email')?.touched && loginForm.get('email')?.invalid){
+                    <div class="text-red-500 text-sm">
+                        Email inválido
+                    </div>
+                    }
+                </div>
+
+                <div class="relative">
+
+
+                    <input  [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Contraseña"
+                        class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+                    <button
+                            type="button"
+                            (click)="showPassword = !showPassword"
+                            class="absolute inset-y-0 right-0 flex items-center px-3 cursor-pointer text-gray-500 hover:text-gray-700">
+
+                            @if (!showPassword) {
+                                <i class="fas fa-eye"></i>
+                            } @else {
+                                <i class="fas fa-eye-slash"></i>
+                            }
+
+                        </button>
+
+                    @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+                    <div class="text-red-500 text-sm">
+                        Mínimo 6 caracteres
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <button [disabled]="loginForm.invalid" type="submit" class="w-full btn-auth text-white p-2 rounded-lg hover:bg-blue-600
+      disabled:bg-[#7C3AED] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer
+      ">
+                Iniciar sesión
+            </button>
+        </form>
+    </div>
