@@ -26,6 +26,30 @@ export class Course {
   
   selectedVideoId = signal('');
 
+ itemsPerPage = 13;
+ currentPage = 1;
+
+ get totalPages(): number {
+  return Math.ceil(this.data().items.length / this.itemsPerPage);
+}
+
+get paginatedRegistros() {
+  const start = (this.currentPage - 1) * this.itemsPerPage;
+  return this.data().items.slice(start, start + this.itemsPerPage);
+}
+
+nextPage(): void {
+  if (this.currentPage < this.totalPages) {
+    this.currentPage++;
+  }
+}
+
+previousPage(): void {
+  if (this.currentPage > 1) {
+    this.currentPage--;
+  }
+}
+
   ngOnInit():void {
 
     const courseId = this.route.snapshot.paramMap.get('id');

@@ -2,10 +2,10 @@
 
   <app-navbar />
 
-   <div class="flex items-center gap-3 px-4 py-3">
+  <div class="flex items-center gap-3 px-4 py-3">
 
-        <div class="relative group">
-                    <button type="button" (click)="goBack()" class="w-10 h-10 flex justify-center items-center rounded-full
+    <div class="relative group">
+      <button type="button" (click)="goBack()" class="w-10 h-10 flex justify-center items-center rounded-full
                         shadow-[inset_4px_4px_10px_rgba(0,0,0,0.25)]
                         text-2xl
                         transition
@@ -13,44 +13,70 @@
                         hover:bg-neutral-400/20
                         cursor-pointer
                  ">
-                        <i class="text-sm fas fa-angle-left text-gray-800"></i>
-                    </button>
+        <i class="text-sm fas fa-angle-left text-gray-800"></i>
+      </button>
 
-                    <div class="absolute botton-full mt-1 hidden group-hover:block
+      <div class="absolute botton-full mt-1 hidden group-hover:block
                 bg-black text-white text-xs px-2 py-1 rounded z-40">
-                        Regresar
-                    </div>
+        Regresar
+      </div>
 
-                </div>
+    </div>
 
-      <p class="text-xl py-2 font-semibold">{{data().titleCourse}}</p>
-   </div>
-  
+    <p class="text-xl py-2 font-semibold">{{data().titleCourse}}</p>
+  </div>
+
   <div class="flex flex-wrap flex-col-reverse lg:flex-row gap-3 px-4">
 
-    <div class="flex flex-col gap-2 w-full overflow-y-auto p-3 lg:w-1/4 max-w-5xl max-h-[calc(100dvh-250px)] md:min-h-50 lg:min-h-150">
+    <div class="w-full lg:w-1/4 max-w-5xl">
 
-      @for (item of data().items; track $index) {
+      <div class="flex items-center justify-center gap-2.5 mt-2">
+
+        <button type="button" (click)="previousPage()" [disabled]="currentPage === 1" class="w-10 h-10 flex justify-center items-center rounded-full
+                        text-2xl
+                        transition
+                        cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+          <i class="text-sm fas fa-chevron-left text-gray-800 hover:text-gray-900"></i>
+        </button>
+
+        <span class="text-sm text-gray-600">
+          {{ currentPage }} de {{ totalPages }}
+        </span>
+
+        <button type="button" (click)="nextPage()" [disabled]="currentPage === totalPages" class="w-10 h-10 flex justify-center items-center rounded-full
+                        text-2xl
+                        transition
+                        
+                        cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+          <i class="text-sm fas fa-chevron-right text-gray-800 hover:text-gray-900"></i>
+        </button>
+
+      </div>
+
+      <div
+      class="flex flex-col gap-2 overflow-y-auto p-3 max-h-[calc(100dvh-250px)] md:min-h-50 lg:min-h-150">
+
+      @for (item of paginatedRegistros; track $index) {
       <div class="bg-white backdrop-blur-sm rounded-xl text-center 
              border border-neutral-300/30
              shadow-[0_8px_10px_rgba(0,0,0,0.10)]
              hover:shadow-[0_12px_10px_rgba(0,0,0,0.25)]
-             hover:cursor-pointer"
-             [class.border-neutral-600]="selectedVideoId() === item.id"
-             [class.ring-2]="selectedVideoId() === item.id"
-             [class.ring-neutral-500]="selectedVideoId() === item.id"
-             (click)="playVideo(item.streamUrl, item.id)">
+             hover:cursor-pointer" [class.border-neutral-600]="selectedVideoId() === item.id"
+        [class.ring-2]="selectedVideoId() === item.id" [class.ring-neutral-500]="selectedVideoId() === item.id"
+        (click)="playVideo(item.streamUrl, item.id)">
 
         <div class="p-2">
-          <p class="text-md font-semibold overflow-hidden [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical]">{{item.title}}</p>
+          <p
+            class="text-md font-semibold overflow-hidden [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical]">
+            {{item.title}}</p>
         </div>
       </div>
       }
     </div>
-
+    </div>
 
     <div class="flex-1">
-        <video #videoView controls class="h-50 lg:h-120 md:h-100 w-full object-contain bg-black rounded"></video>
+      <video #videoView controls class="h-50 lg:h-120 md:h-100 w-full object-contain bg-black rounded"></video>
     </div>
 
 
